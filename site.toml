@@ -1,0 +1,10 @@
+# Site settings. Product names, descriptions and READMEs come from GitHub,
+# so the only copy here is the home page's opening lines.
+
+org = "cloudwalkerlabs"
+
+tagline = "Native, open-source software for the machines you own."
+intro = "Small tools, built in the open, one at a time."
+
+# Public repositories that are not products.
+exclude = ["website", "homebrew-tap", ".github"]
