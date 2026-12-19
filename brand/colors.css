@@ -1,0 +1,9 @@
+/* Cloudwalker Labs brand colours */
+:root {
+  --cw-sky: #2B6CD9;        /* primary: the mark, links, accents */
+  --cw-sky-light: #5B9BF0;  /* the mark on dark backgrounds where white is too strong */
+  --cw-sky-wash: #EEF3FB;   /* tinted surfaces behind the mark */
+  --cw-night: #12203A;      /* text, dark backgrounds */
+  --cw-slate: #5A6A86;      /* secondary text, "labs" in the wordmark */
+  --cw-ground: #F5F7FA;     /* page background */
+}
