@@ -13,7 +13,7 @@ light backgrounds and white on dark backgrounds.
 | `logo-lockup.svg` | Mark + "cloudwalker labs", for light backgrounds. |
 | `logo-lockup-white.svg` | Mark + name, for dark backgrounds. |
 | `logo-wordmark.svg` | The name on its own. |
-| `colors.css` | Brand colours as CSS custom properties. |
+| `colors.css` | Brand colours included in the site's stylesheet at build time. |
 | `favicon/` | Browser and app icons (see below). |
 | `generate.py` | Rebuilds every SVG above from one definition of the mark. |
 
@@ -25,9 +25,9 @@ In the SVGs the letters are converted to outlines, so they render the same witho
 
 | Name | Hex | Use |
 |---|---|---|
-| Cloud | `#6094D8` | Backpack and browser theme |
-| Sky | `#2B6CD9` | Links, buttons and accents |
-| Sky light | `#5B9BF0` | Accents on dark backgrounds |
+| Cloud | `#6094D8` | Backpack, browser theme and accents |
+| Sky | `#386DB2` | Light-mode links and primary buttons in both themes |
+| Sky light | `#7FB0F5` | Dark-mode links |
 | Sky wash | `#EEF3FB` | Tinted surfaces |
 | Night | `#12203A` | Hiker, text and dark backgrounds |
 | Slate | `#5A6A86` | Secondary text |

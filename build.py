@@ -222,6 +222,9 @@ def about():
 
 def static_files():
     shutil.copytree(ROOT / "static", OUT, dirs_exist_ok=True)
+    colours = (ROOT / "brand" / "colors.css").read_text()
+    styles = (ROOT / "static" / "style.css").read_text()
+    (OUT / "style.css").write_text(f"{colours}\n{styles}")
     shutil.copytree(ROOT / "brand" / "favicon", OUT, dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns("app-icon.svg"))
     shutil.copy(ROOT / "brand" / "logo-mark.svg", OUT / "logo-mark.svg")
