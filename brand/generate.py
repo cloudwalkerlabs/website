@@ -13,26 +13,22 @@ from fontTools.varLib import instancer
 
 FONT, OUT = sys.argv[1], sys.argv[2]
 
-SKY = "#2B6CD9"
-SKY_LIGHT = "#5B9BF0"
+CLOUD = "#6094D8"
 NIGHT = "#12203A"
 SLATE = "#5A6A86"
 WHITE = "#FFFFFF"
 
-# The mark: "the cloud walks", soft stride. Drawn on a 120 grid, cropped to 20..100.
-VIEWBOX = "20 20 80 80"
+# Hiker, with a cloud for a backpack.
+VIEWBOX = "0 0 100 100"
 
 
-def mark_body(color):
+def mark_body(cloud, hiker):
     return (
-        f'<g transform="translate(0 4)">'
-        f'<g fill="{color}">'
-        '<circle cx="38" cy="46" r="14"/><circle cx="60" cy="40" r="20"/>'
-        '<circle cx="82" cy="46" r="14"/><rect x="38" y="46" width="44" height="14"/>'
-        "</g>"
-        f'<g fill="none" stroke="{color}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">'
-        '<path d="M62 57 Q72 70 71 87 L79 87"/><path d="M58 57 Q55 74 44 84 L49 89"/>'
-        "</g></g>"
+        f'<path fill="{cloud}" d="M18 54 A14 14 0 1 1 19 26.036 A18 18 0 0 1 49 20 L30 54 Z"/>'
+        f'<g class="hiker" fill="{hiker}">'
+        '<path d="M53 26 H69 L40 76 L16 94 L6 82 L29 64 Z '
+        'M70 33 L81 45 H96 V57 H75 L63 45 Z M58 55 L74 67 L82 94 H66 L61 75 L51 67 Z"/>'
+        '<circle cx="67" cy="12" r="10"/></g>'
     )
 
 
@@ -76,33 +72,27 @@ def instance(weight):
 
 
 # --- Marks ------------------------------------------------------------------
-for name, color in [("logo-mark.svg", SKY), ("logo-mark-night.svg", NIGHT), ("logo-mark-white.svg", WHITE)]:
-    write(name, svg(VIEWBOX, mark_body(color), "Cloudwalker Labs"))
+# Keep the cloud blue while the figure follows the browser's colour scheme.
+dark_style = f"<style>@media (prefers-color-scheme: dark){{.hiker{{fill:{WHITE}}}}}</style>"
+adaptive = svg(VIEWBOX, mark_body(CLOUD, NIGHT), "Cloudwalker Labs", dark_style)
+write("logo-mark.svg", adaptive)
+write("favicon/favicon.svg", adaptive)
+for name, color in [("logo-mark-night.svg", NIGHT), ("logo-mark-white.svg", WHITE)]:
+    write(name, svg(VIEWBOX, mark_body(color, color), "Cloudwalker Labs"))
 
-# Favicon: sky blue, lighter blue when the browser chrome is dark.
-fav_body = (
-    '<g transform="translate(0 4)">'
-    f'<g style="fill:var(--c)"><circle cx="38" cy="46" r="14"/><circle cx="60" cy="40" r="20"/>'
-    '<circle cx="82" cy="46" r="14"/><rect x="38" y="46" width="44" height="14"/></g>'
-    '<g fill="none" style="stroke:var(--c)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">'
-    '<path d="M62 57 Q72 70 71 87 L79 87"/><path d="M58 57 Q55 74 44 84 L49 89"/></g></g>'
-)
-fav_style = "<style>svg{--c:%s}@media (prefers-color-scheme: dark){svg{--c:%s}}</style>" % (SKY, SKY_LIGHT)
-write("favicon/favicon.svg", svg(VIEWBOX, fav_body, "Cloudwalker Labs", fav_style))
-
-# App icon source: mark centred on a white square with padding (for apple-touch / PWA).
+# App icons use a fixed white background so the navy figure stays visible.
 write(
     "favicon/app-icon.svg",
     svg("0 0 120 120", '<rect width="120" height="120" fill="#FFFFFF"/>'
-        '<g transform="translate(14.4 14.1) scale(1.2) translate(-22 -22)">' + mark_body(SKY) + "</g>",
+        '<g transform="translate(10 12)">' + mark_body(CLOUD, NIGHT) + "</g>",
         "Cloudwalker Labs"),
 )
 
 # --- Lockups ----------------------------------------------------------------
 bold, medium = instance(700), instance(500)
 SIZE = 40
-GAP = 14
-MARK = 80  # the mark spans x 0..80 and y 0..80 in lockup space
+GAP = 10
+MARK = 60
 
 d1, x_end, b1 = text_path(bold, "cloudwalker", SIZE, MARK + GAP, 0)
 d2, x_end2, b2 = text_path(medium, " labs", SIZE, x_end, 0)
@@ -113,17 +103,17 @@ shift = MARK / 2 - (ink_top + ink_bottom) / 2
 width = round(max(b1[2], b2[2]) + 2, 1)
 
 
-def lockup(mark_color, word_color, labs_color):
+def lockup(word_color, labs_color):
     body = (
-        f'<svg x="0" y="0" width="{MARK}" height="{MARK}" viewBox="{VIEWBOX}">{mark_body(mark_color)}</svg>'
+        f'<svg x="0" y="0" width="{MARK}" height="{MARK}" viewBox="{VIEWBOX}">{mark_body(CLOUD, word_color)}</svg>'
         f'<g transform="translate(0 {shift:.2f})">'
         f'<path fill="{word_color}" d="{d1}"/><path fill="{labs_color}" d="{d2}"/></g>'
     )
     return svg(f"0 0 {width} {MARK}", body, "Cloudwalker Labs")
 
 
-write("logo-lockup.svg", lockup(SKY, NIGHT, SLATE))
-write("logo-lockup-white.svg", lockup(WHITE, WHITE, "#C9D3E3"))
+write("logo-lockup.svg", lockup(NIGHT, SLATE))
+write("logo-lockup-white.svg", lockup(WHITE, "#C9D3E3"))
 
 # Wordmark alone, cropped to its ink with a little padding.
 pad = 4
